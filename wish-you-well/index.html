@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1122" />
+  <meta name="description" content="Selamat Tahun Baru 2027 — Wishing you peace, warmth, and all the best ahead." />
+  <title>Happy New Year 2027 — Wishing You Well</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Moonlit City Horizon, Lake Reflections, Sky Lanterns & Silver-Gold Fireworks -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Serene Midnight Vignette -->
+  <div class="midnight-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Top Glass Controls -->
+  <header class="top-bar" aria-label="Kontrol Halaman">
+    <button id="audio-btn" type="button" class="icon-pill" aria-pressed="false" aria-label="Putar musik tenang" title="Musik">
+      <svg id="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="icon-vol-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
+    <div class="top-pill-label">01.01.2027 • WISH YOU WELL</div>
+
+    <button id="replay-btn" type="button" class="icon-pill" aria-label="Ulangi dari awal" title="Ulangi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ==================== MAIN STAGE ==================== -->
+  <main class="stage">
+    <!-- ==================== SCENE 1: OPENING STARLIGHT ENVELOPE ==================== -->
+    <section id="scene-1" class="scene is-active" aria-label="Kartu Pembuka Tahun Baru 2027">
+      <div class="greeting-card card-envelope">
+        <div class="dashed-frame" aria-hidden="true"></div>
+
+        <!-- Subtle Celestial Corner Accents -->
+        <span class="corner-deco deco-tl" aria-hidden="true">✦</span>
+        <span class="corner-deco deco-tr" aria-hidden="true">☾</span>
+        <span class="corner-deco deco-bl" aria-hidden="true">·</span>
+        <span class="corner-deco deco-br" aria-hidden="true">✦</span>
+
+        <!-- Top Circular Starlight Envelope Badge -->
+        <div class="top-badge envelope-badge" aria-hidden="true">
+          <svg class="envelope-svg" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="16" width="48" height="34" rx="6" fill="#eef6ff" stroke="#bfdbfe" stroke-width="2" />
+            <path d="M10 19L32 36L54 19" stroke="#7da7e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 47L24 34M54 47L40 34" stroke="#b5d0f8" stroke-width="2" stroke-linecap="round" />
+            <!-- Golden Star Seal -->
+            <path d="M32 25.5L34.1 30.8L39.8 31.3L35.4 35L36.8 40.5L32 37.5L27.2 40.5L28.6 35L24.2 31.3L29.9 30.8L32 25.5Z" fill="#f6c453" />
+          </svg>
+          <span class="badge-sparkle">✦</span>
+        </div>
+
+        <div class="card-inner">
+          <p class="date-label">01 JANUARI 2027</p>
+
+          <h1 class="opening-title">
+            <span class="title-white">Happy New Year</span>
+            <span class="title-gold">2027</span>
+          </h1>
+
+          <!-- Animated Starlight Constellation Line -->
+          <div class="starline-row" aria-hidden="true">
+            <svg class="constellation-svg" viewBox="0 0 260 36" fill="none">
+              <path class="constellation-path" d="M12 18 H88 L104 11 L122 18 H138 L156 25 L172 18 H248" stroke="url(#starGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="88" cy="18" r="2.2" fill="#93c5fd" />
+              <circle cx="104" cy="11" r="2.4" fill="#fde68a" />
+              <circle cx="156" cy="25" r="2.4" fill="#fde68a" />
+              <circle cx="172" cy="18" r="2.2" fill="#93c5fd" />
+              <defs>
+                <linearGradient id="starGrad" x1="0" y1="18" x2="260" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(147,197,253,0.08)" />
+                  <stop offset="30%" stop-color="#93c5fd" />
+                  <stop offset="50%" stop-color="#fde68a" />
+                  <stop offset="70%" stop-color="#93c5fd" />
+                  <stop offset="100%" stop-color="rgba(147,197,253,0.08)" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="center-star">✦</span>
+          </div>
+
+          <p class="opening-type-line">
+            <span id="intro-typed"></span><span id="intro-cursor" class="type-cursor" aria-hidden="true">|</span>
+          </p>
+        </div>
+      </div>
+
+      <button id="open-letter-btn" type="button" class="cta-pill open-pill">
+        <span aria-hidden="true">✉️</span>
+        <span>Baca Pesan Singkat</span>
+      </button>
+    </section>
+
+    <!-- ==================== SCENE 2: SINCERE & MATURE LETTER CARD ==================== -->
+    <section id="scene-2" class="scene" aria-label="Pesan Tahun Baru 2027" aria-hidden="true">
+      <div class="greeting-card card-letter">
+        <span class="diamond-deco d-tl" aria-hidden="true">◇</span>
+        <span class="diamond-deco d-br" aria-hidden="true">◇</span>
+
+        <!-- Top Circular Moon & Starlight Cloud Emblem -->
+        <div class="top-badge emblem-badge" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#131c35" />
+            <circle cx="50" cy="50" r="40" fill="url(#moonBg)" opacity="0.55" />
+            <!-- Soft Crescent Moon -->
+            <path d="M58 26C45.5 27.2 36 37.8 36 50.5C36 64 47 75 60.5 75C65.8 75 70.7 73.3 74.7 70.4C64.2 71.2 55 63.1 55 52.3C55 43.2 61.2 35.6 69.6 33.4C66.1 29.1 62.3 26.6 58 26Z" fill="#fde68a" />
+            <!-- Twinkling Stars -->
+            <path class="star-twinkle" d="M29 31L30.5 34.5L34 36L30.5 37.5L29 41L27.5 37.5L24 36L27.5 34.5L29 31Z" fill="#e0f2fe" />
+            <circle cx="72" cy="45" r="2.2" fill="#93c5fd" />
+            <circle cx="32" cy="66" r="1.8" fill="#fde68a" opacity="0.85" />
+            <!-- Gentle Cloud Silhouette -->
+            <path d="M26 74C26 69.6 29.6 66 34 66C35.2 66 36.3 66.3 37.3 66.8C39.2 63.4 42.8 61 47 61C52.8 61 57.6 65.4 58.1 71.1C61.5 71.5 64 74.4 64 77.8C64 78.6 63.8 79.3 63.5 80H28C26.7 78.4 26 76.3 26 74Z" fill="#dceafe" opacity="0.9" />
+            <defs>
+              <radialGradient id="moonBg" cx="50" cy="48" r="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div id="letter-scroll" class="letter-scroll">
+          <div id="letter-content" class="letter-content"></div>
+          <span id="letter-cursor" class="type-cursor" aria-hidden="true">|</span>
+        </div>
+
+        <div class="letter-footer">
+          <button id="to-finale-btn" type="button" class="mini-pill hidden">Lanjut ✦</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: CLASSY & WARM FINALE CARD ==================== -->
+    <section id="scene-3" class="scene" aria-label="Penutup Tahun Baru 2027" aria-hidden="true">
+      <div class="greeting-card card-finale">
+        <span class="corner-deco deco-tl" aria-hidden="true">✦</span>
+        <span class="corner-deco deco-tr" aria-hidden="true">☾</span>
+        <span class="corner-deco deco-bl" aria-hidden="true">·</span>
+        <span class="corner-deco deco-br" aria-hidden="true">✦</span>
+
+        <!-- Top Circular Glowing Sky Lantern Emblem -->
+        <div class="top-badge emblem-badge" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#131b33" />
+            <circle cx="50" cy="52" r="32" fill="url(#lanternHalo)" />
+            <!-- Glowing Sky Lantern -->
+            <g class="lantern-float">
+              <path d="M36 33C36 27.5 42 24 50 24C58 24 64 27.5 64 33L60 66C60 69 55.5 71 50 71C44.5 71 40 69 40 66L36 33Z" fill="url(#lanternBody)" stroke="#fef3c7" stroke-width="1.6" />
+              <ellipse cx="50" cy="67" rx="9" ry="3" fill="#fffbeb" opacity="0.9" />
+              <circle cx="50" cy="60" r="4.2" fill="#ffffff" opacity="0.92" />
+            </g>
+            <circle cx="26" cy="34" r="1.8" fill="#bfdbfe" />
+            <circle cx="75" cy="38" r="2" fill="#fde68a" />
+            <circle cx="70" cy="68" r="1.5" fill="#e2e8f0" />
+            <defs>
+              <radialGradient id="lanternHalo" cx="50" cy="52" r="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#131b33" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="lanternBody" x1="50" y1="24" x2="50" y2="71" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="60%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#fef08a" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="finale-inner">
+          <p class="finale-eyebrow">different paths, still wishing you the best 🌙✨</p>
+
+          <!-- Animated Crescent Moon, Orbit Ring & Twinkling Stars Centerpiece -->
+          <div class="celestial-art" aria-hidden="true">
+            <svg class="celestial-svg" viewBox="0 0 220 120" fill="none">
+              <!-- Orbiting Starlight Arc -->
+              <ellipse class="draw-orbit" cx="110" cy="62" rx="80" ry="26" transform="rotate(-12 110 62)" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.75" />
+              <!-- Glowing Crescent Moon -->
+              <path class="draw-moon" d="M120 22C98 24 81 42 81 64C81 86 99 104 121 104C131 104 140 100 147 94C129 96 113 82 113 64C113 48 124 35 138 31C133 25.5 127 22.8 120 22Z" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Bright 4-Point Stars -->
+              <path class="draw-star" d="M150 38L153 46L161 49L153 52L150 60L147 52L139 49L147 46L150 38Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+              <path class="draw-star" d="M62 34L64 39L69 41L64 43L62 48L60 43L55 41L60 39L62 34Z" stroke="#93c5fd" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="168" cy="74" r="2.5" fill="#fde68a" />
+              <circle cx="52" cy="78" r="2" fill="#e0f2fe" />
+            </svg>
+          </div>
+
+          <h2 class="finale-title">
+            <span class="f-white">Happy New</span>
+            <span class="f-blue">Year</span>
+            <span class="f-gold">2027!</span>
+          </h2>
+
+          <p class="finale-closing-line">
+            <span class="star-accent">✦</span>
+            <span>STAY HAPPY &amp; TAKE CARE ALWAYS</span>
+            <span class="star-accent">✦</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Classy Interactive Actions Below Card -->
+      <div class="finale-actions">
+        <button id="open-wishes-btn" type="button" class="cta-pill wishes-pill">
+          <span aria-hidden="true">✨</span>
+          <span>Doa Baik untuk 2027</span>
+        </button>
+        <button id="release-lantern-btn" type="button" class="cta-pill lantern-pill">
+          <span aria-hidden="true">🏮</span>
+          <span>Lepas Lentera</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DOA BAIK UNTUK 2027 MODAL ==================== -->
+  <div id="wishes-modal" class="wishes-modal hidden" role="dialog" aria-modal="true" aria-labelledby="wishes-title">
+    <div id="wishes-backdrop" class="modal-backdrop"></div>
+    <div class="wishes-sheet">
+      <div class="wishes-header">
+        <div>
+          <p class="wishes-sub">WARM WISHES FOR YOUR 2027</p>
+          <h2 id="wishes-title" class="wishes-title">Doa Baik untuk Tahun Barumu ✨</h2>
+        </div>
+        <button id="wishes-close-btn" type="button" class="close-circle" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="wishes-list">
+        <article class="wish-item">
+          <span class="wish-icon" aria-hidden="true">🌿</span>
+          <div>
+            <h3>Kesehatan &amp; Ketenangan</h3>
+            <p>Semoga hatimu selalu tenang, harimu ringan, dan kesehatanmu selalu terjaga di setiap langkah.</p>
+          </div>
+        </article>
+        <article class="wish-item">
+          <span class="wish-icon" aria-hidden="true">🌤️</span>
+          <div>
+            <h3>Langkah Baru yang Cerah</h3>
+            <p>Semoga semua hal yang sedang kamu usahakan di 2027 dimudahkan dan menemukan jalannya.</p>
+          </div>
+        </article>
+        <article class="wish-item">
+          <span class="wish-icon" aria-hidden="true">🤝</span>
+          <div>
+            <h3>Dikelilingi Orang-Orang Tulus</h3>
+            <p>Semoga kamu selalu bertemu dan dikelilingi orang-orang baik yang menghargaimu dengan tulus.</p>
+          </div>
+        </article>
+        <article class="wish-item">
+          <span class="wish-icon" aria-hidden="true">✨</span>
+          <div>
+            <h3>Mimpi yang Satu per Satu Terwujud</h3>
+            <p>Semoga tahun ini membawa banyak kabar baik, senyum tulus, dan pencapaian yang membanggakan.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="wishes-footer">
+        <button id="modal-lantern-btn" type="button" class="cta-pill lantern-pill small-lantern">
+          <span>🏮 Terbangkan Lentera</span>
+        </button>
+        <button id="wishes-done-btn" type="button" class="mini-pill">Tutup 🤍</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

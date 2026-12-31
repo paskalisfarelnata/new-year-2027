@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber-blue" class="intro-active">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="NEON GALAXY — A NEW BEGINNING 2027. Interactive futuristic New Year 2027 celebration experience with live fireworks, countdown, synth audio, and cosmic wishes." />
+  <meta name="theme-color" content="#03040b" />
+  <title>NEON GALAXY — Happy New Year 2027</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="intro-active">
+  <!-- Background & Foreground Canvas Layers -->
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Filmic Depth & Scroll Telemetry Overlays -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Screen Flash, Celebration Banner & Music Toast -->
+  <div id="screen-flash" aria-hidden="true"></div>
+  <div id="celebration-banner" class="celebration-banner" aria-live="polite" aria-hidden="true">
+    <div class="celebration-banner-inner">
+      <span class="banner-eyebrow">★ CELEBRATION MODE ACTIVATED ★</span>
+      <span class="banner-title">HAPPY NEW YEAR 2027!</span>
+    </div>
+  </div>
+  <div id="music-toast" class="music-toast" aria-live="polite" aria-hidden="true">
+    <span class="music-toast-note" aria-hidden="true">♪</span>
+    <span id="music-toast-text" class="music-toast-text">Auld Lang Syne — 2027 Neon Anthem</span>
+  </div>
+
+  <!-- Custom Neon Cursor (Desktop Fine Pointer Only) -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ==================== 1. INTRO ANIMATION OVERLAY ==================== -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="New Year 2027 Intro">
+    <div class="intro-nebula-glow" aria-hidden="true"></div>
+    <div class="intro-reticle" aria-hidden="true">
+      <span class="reticle-ring reticle-ring-outer"></span>
+      <span class="reticle-ring reticle-ring-inner"></span>
+    </div>
+    <div class="intro-grid-floor" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <div class="intro-badge">
+        <span class="pulse-dot"></span>
+        <span>NEON GALAXY // TRANSMISSION 01.01.2027</span>
+      </div>
+
+      <p id="intro-status-text" class="intro-glitch-text" data-text="SOMETHING AMAZING IS COMING...">
+        SOMETHING AMAZING IS COMING...
+      </p>
+
+      <div id="intro-year-wrap" class="intro-year-wrap" aria-label="2027">
+        <div id="intro-year" class="intro-year-3d" data-text="2027">2027</div>
+        <div class="intro-year-reflection" aria-hidden="true">2027</div>
+      </div>
+
+      <p class="intro-sub">A NEW BEGINNING AWAITS BEYOND THE HORIZON</p>
+
+      <div class="intro-cta-wrap">
+        <button id="enter-btn" type="button" class="neon-btn neon-btn-primary enter-btn interactive">
+          <span class="btn-sheen" aria-hidden="true"></span>
+          <span class="btn-label">ENTER THE CELEBRATION</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TOP FUTURISTIC HUD BAR ==================== -->
+  <header id="hud-nav" class="hud-nav" aria-label="Celebration Controls">
+    <div class="hud-inner">
+      <a href="#hero" class="hud-brand interactive" aria-label="Neon Galaxy 2027 Home">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span class="brand-text">NEON GALAXY <strong>2027</strong></span>
+      </a>
+
+      <div class="hud-controls">
+        <!-- Theme Switcher -->
+        <div class="theme-switcher" role="group" aria-label="Neon Theme Selector">
+          <button type="button" class="theme-pill is-active interactive" data-theme-target="cyber-blue" aria-pressed="true" title="Cyber Blue Theme">
+            <span class="swatch swatch-blue" aria-hidden="true"></span>
+            <span class="pill-label">Cyber Blue</span>
+          </button>
+          <button type="button" class="theme-pill interactive" data-theme-target="purple-galaxy" aria-pressed="false" title="Purple Galaxy Theme">
+            <span class="swatch swatch-purple" aria-hidden="true"></span>
+            <span class="pill-label">Purple Galaxy</span>
+          </button>
+          <button type="button" class="theme-pill interactive" data-theme-target="golden-celebration" aria-pressed="false" title="Golden Celebration Theme">
+            <span class="swatch swatch-gold" aria-hidden="true"></span>
+            <span class="pill-label">Golden</span>
+          </button>
+        </div>
+
+        <!-- Music Control Group -->
+        <div class="audio-control-group" role="group" aria-label="Music Playback Controls">
+          <button id="music-btn" type="button" class="hud-audio-btn interactive" aria-pressed="false" aria-label="Play New Year celebration music">
+            <svg id="icon-audio-muted" class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="icon-audio-playing" class="audio-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span class="eq-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span id="music-label" class="audio-label">Play Music</span>
+          </button>
+          <button id="next-track-btn" type="button" class="hud-track-btn interactive" title="Switch New Year Track (Auld Lang Syne / Midnight Euphoria)" aria-label="Switch music track">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN EXPERIENCE ==================== -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-aurora" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-eyebrow reveal-item">
+          <span class="eyebrow-line"></span>
+          <span>NEON GALAXY — A NEW BEGINNING</span>
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h1 class="hero-heading reveal-item">
+          <span class="hero-kicker">HAPPY NEW YEAR</span>
+        </h1>
+
+        <!-- 2027 Levitating Volumetric Neon Centerpiece -->
+        <div class="year-stage reveal-item" aria-label="2027">
+          <div class="year-bloom" aria-hidden="true"></div>
+          <div class="year-orbit-ring ring-outer" aria-hidden="true"></div>
+          <div class="year-orbit-ring ring-inner" aria-hidden="true"></div>
+          <div id="year-sparks" class="year-sparks" aria-hidden="true"></div>
+
+          <div class="hero-year-float">
+            <div class="hero-year" data-text="2027">2027</div>
+            <div class="hero-year-reflection" aria-hidden="true">2027</div>
+          </div>
+          <div class="year-floor-shadow" aria-hidden="true"></div>
+        </div>
+
+        <p class="hero-subtitle reveal-item">
+          New Year, New Dreams, New Stories, New Possibilities.
+        </p>
+        <p class="hero-tagline reveal-item">
+          Another chapter begins. Make it unforgettable.
+        </p>
+
+        <!-- Interactive Countdown to 1 Jan 2027 00:00 WIB -->
+        <div id="countdown-wrapper" class="countdown-wrapper reveal-item" aria-live="polite">
+          <div class="countdown-header">
+            <span class="countdown-dot" aria-hidden="true"></span>
+            <span id="countdown-caption">COUNTDOWN TO JAN 1, 2027 • 00:00 WIB</span>
+          </div>
+
+          <div id="countdown-grid" class="countdown-grid" role="timer">
+            <div class="time-pod glass-card">
+              <span id="cd-days" class="time-value">00</span>
+              <span class="time-label">DAYS</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-pod glass-card">
+              <span id="cd-hours" class="time-value">00</span>
+              <span class="time-label">HOURS</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-pod glass-card">
+              <span id="cd-minutes" class="time-value">00</span>
+              <span class="time-label">MINUTES</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-pod glass-card">
+              <span id="cd-seconds" class="time-value">00</span>
+              <span class="time-label">SECONDS</span>
+            </div>
+          </div>
+
+          <div id="countdown-progress-track" class="countdown-progress-track" aria-hidden="true">
+            <div id="countdown-sec-bar" class="countdown-progress-fill"></div>
+          </div>
+
+          <div id="countdown-complete" class="countdown-complete hidden">
+            <span class="welcome-spark" aria-hidden="true">✦</span>
+            <span class="welcome-text">WELCOME TO 2027!</span>
+            <span class="welcome-spark" aria-hidden="true">✦</span>
+          </div>
+        </div>
+
+        <!-- Primary Interactive Action Controls -->
+        <div class="hero-actions reveal-item">
+          <button id="celebrate-btn" type="button" class="neon-btn neon-btn-celebrate interactive">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.8 11.3 2 22l10.7-3.79"></path>
+              <path d="M4 3h.01"></path>
+              <path d="M22 8h.01"></path>
+              <path d="M15 2h.01"></path>
+              <path d="M22 20h.01"></path>
+              <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+              <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"></path>
+              <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"></path>
+              <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+            </svg>
+            <span class="btn-label">LET'S CELEBRATE!</span>
+          </button>
+
+          <button id="wish-btn" type="button" class="neon-btn neon-btn-secondary interactive">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+            </svg>
+            <span class="btn-label">MAKE A WISH</span>
+          </button>
+
+          <button id="message-btn" type="button" class="neon-btn neon-btn-outline interactive">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M16 10h.01"></path>
+            </svg>
+            <span class="btn-label">GET YOUR 2027 MESSAGE</span>
+          </button>
+        </div>
+
+        <p class="tap-hint reveal-item">
+          <svg class="hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          Click or tap anywhere in the sky to launch fireworks
+        </p>
+
+        <a href="#possibilities" class="scroll-cue reveal-item interactive" aria-label="Scroll to 2027 Possibilities">
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+          <span class="scroll-cue-text">EXPLORE 2027</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE MESSAGE & WISH WALL ==================== -->
+    <section id="interactive-deck" class="deck-section" aria-label="Interactive Messages and Wishes">
+      <div class="container">
+        <!-- Random 2027 Message Card -->
+        <div id="message-card-container" class="message-card-container scroll-reveal hidden">
+          <article class="holo-message-card glass-card">
+            <div class="holo-header">
+              <span class="holo-tag">
+                <span class="pulse-dot"></span>
+                COSMIC TRANSMISSION • 2027 MESSAGE
+              </span>
+              <span id="message-index" class="holo-index">#01 / 12</span>
+            </div>
+            <blockquote id="random-message-text" class="holo-quote"></blockquote>
+            <div class="holo-footer">
+              <button id="message-again-btn" type="button" class="mini-neon-btn interactive">
+                Draw Another Message
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- User Submitted Neon Wish Cards -->
+        <div id="user-wishes-container" class="user-wishes-container scroll-reveal hidden">
+          <div class="section-mini-head">
+            <h2 class="mini-title">YOUR 2027 STARLIGHT WISHES</h2>
+            <button id="add-another-wish-btn" type="button" class="mini-neon-btn interactive">+ Add Wish</button>
+          </div>
+          <div id="user-wishes-grid" class="user-wishes-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinematic Horizon Divider -->
+    <div class="section-divider scroll-reveal" aria-hidden="true">
+      <span class="divider-beam"></span>
+      <span class="divider-diamond">✦</span>
+      <span class="divider-beam"></span>
+    </div>
+
+    <!-- ==================== 4. NEW YEAR WISHES SECTION ==================== -->
+    <section id="possibilities" class="possibilities-section" aria-labelledby="possibilities-heading">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-badge">THE FUTURE IS WIDE OPEN</span>
+          <h2 id="possibilities-heading" class="section-title">
+            2027 — A YEAR FULL OF POSSIBILITIES
+          </h2>
+        </div>
+
+        <div class="possibilities-grid">
+          <!-- Card 1 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 0s; --reveal-delay: 0.04s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="card-title">More Happiness.</h3>
+            <p class="card-desc">Brighter mornings, genuine laughter, and peace that stays with you every single day.</p>
+            <span class="card-num">01</span>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 0.4s; --reveal-delay: 0.1s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">More Courage.</h3>
+            <p class="card-desc">The boldness to take leaps of faith, embrace the unknown, and bet on yourself.</p>
+            <span class="card-num">02</span>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 0.8s; --reveal-delay: 0.16s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="card-title">More Opportunities.</h3>
+            <p class="card-desc">Open doors, unexpected breakthroughs, and new paths aligned with your ambitions.</p>
+            <span class="card-num">03</span>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 1.2s; --reveal-delay: 0.22s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="card-title">More Memories.</h3>
+            <p class="card-desc">Late-night talks, adventures worth retelling, and moments frozen in starlight.</p>
+            <span class="card-num">04</span>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 1.6s; --reveal-delay: 0.28s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">More Achievements.</h3>
+            <p class="card-desc">Milestones conquered, bold goals realized, and quiet progress turning into triumph.</p>
+            <span class="card-num">05</span>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="possibility-card glass-card scroll-reveal interactive" data-tilt style="--float-delay: 2.0s; --reveal-delay: 0.34s;">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="M5 3v4"></path>
+                <path d="M19 17v4"></path>
+                <path d="M3 5h4"></path>
+                <path d="M17 19h4"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">More Beautiful Moments.</h3>
+            <p class="card-desc">Little wonders that slow down time and remind you how extraordinary life can feel.</p>
+            <span class="card-num">06</span>
+          </article>
+        </div>
+
+        <p class="possibilities-closing scroll-reveal">
+          May this year bring you closer to everything you've been dreaming of.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER SECTION ==================== -->
+    <footer id="site-footer" class="site-footer">
+      <canvas id="footer-canvas" aria-hidden="true"></canvas>
+      <div class="footer-glow-line" aria-hidden="true"></div>
+
+      <div class="container footer-content scroll-reveal">
+        <p class="footer-headline">THANK YOU FOR BEING PART OF THIS JOURNEY.</p>
+        <p class="footer-sub">Let's make 2027 unforgettable.</p>
+        <div class="footer-divider" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+        <p class="footer-credit">Created with passion, creativity, and a little bit of magic.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== MAKE A WISH MODAL ==================== -->
+  <div id="wish-modal" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="wish-modal-title">
+    <div id="wish-modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-dialog glass-card">
+      <button id="wish-modal-close" type="button" class="modal-close interactive" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-badge">★ STARLIGHT RESOLUTION CAPSULE</div>
+      <h2 id="wish-modal-title" class="modal-title">What's Your Wish for 2027?</h2>
+      <p class="modal-desc">Send your dream, goal, or resolution into the Neon Galaxy. It will shine as your personal 2027 neon card.</p>
+
+      <form id="wish-form" class="wish-form">
+        <div class="form-field">
+          <label for="wish-author">Your Name <span class="optional-tag">(optional)</span></label>
+          <input id="wish-author" type="text" maxlength="40" placeholder="e.g. Stargazer" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="wish-input">Your 2027 Wish</label>
+            <span id="wish-char-count" class="char-count">0 / 220</span>
+          </div>
+          <textarea id="wish-input" rows="4" maxlength="220" required placeholder="Write your biggest dream, hope, or resolution for 2027..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="wish-cancel-btn" class="mini-neon-btn interactive">Cancel</button>
+          <button type="submit" class="neon-btn neon-btn-primary modal-submit-btn interactive">
+            <span class="btn-sheen" aria-hidden="true"></span>
+            <span class="btn-label">SEND TO THE GALAXY</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

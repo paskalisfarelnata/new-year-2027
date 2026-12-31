@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121429" />
+  <meta name="description" content="Selamat Tahun Baru 2027 — Ucapan hangat untuk teman-teman dan semua orang tersayang." />
+  <title>Happy New Year 2027 — Untuk Teman-Teman</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Warm Festive Night Sky, Bokeh, Confetti & Golden Fireworks Canvas -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+  <div class="warm-vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Top Glass Controls -->
+  <header class="top-bar" aria-label="Kontrol Halaman">
+    <button id="audio-btn" type="button" class="icon-pill" aria-pressed="false" aria-label="Putar musik hangat" title="Musik">
+      <svg id="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="icon-vol-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+
+    <div class="top-pill-label">01.01.2027 • CHEERS TO 2027</div>
+
+    <button id="replay-btn" type="button" class="icon-pill" aria-label="Ulangi dari awal" title="Ulangi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- ==================== SCENE 1: WARM OPENING CARD ==================== -->
+    <section id="scene-1" class="scene is-active" aria-label="Kartu Pembuka Tahun Baru 2027">
+      <div class="greeting-card card-envelope">
+        <div class="dashed-frame" aria-hidden="true"></div>
+        <span class="corner-deco deco-tl" aria-hidden="true">✦</span>
+        <span class="corner-deco deco-tr" aria-hidden="true">✧</span>
+        <span class="corner-deco deco-bl" aria-hidden="true">✧</span>
+        <span class="corner-deco deco-br" aria-hidden="true">✦</span>
+
+        <div class="top-badge envelope-badge" aria-hidden="true">
+          <svg class="envelope-svg" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="16" width="48" height="34" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="2" />
+            <path d="M10 19L32 36L54 19" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 47L24 34M54 47L40 34" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" />
+            <circle cx="32" cy="34" r="7" fill="#fb923c" />
+            <path d="M32 29.5L33.3 32.7L36.7 33L34.1 35.2L34.9 38.5L32 36.7L29.1 38.5L29.9 35.2L27.3 33L30.7 32.7L32 29.5Z" fill="#fffbeb" />
+          </svg>
+          <span class="badge-sparkle">✦</span>
+        </div>
+
+        <div class="card-inner">
+          <p class="date-label">01 JANUARI 2027</p>
+          <h1 class="opening-title">
+            <span class="title-white">Happy New Year</span>
+            <span class="title-gold">2027</span>
+          </h1>
+
+          <div class="ribbon-row" aria-hidden="true">
+            <svg class="ribbon-svg" viewBox="0 0 260 36" fill="none">
+              <path class="ribbon-path" d="M12 18 Q65 6 130 18 T248 18" stroke="url(#warmGrad)" stroke-width="2.2" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="warmGrad" x1="0" y1="18" x2="260" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(251,191,36,0.1)" />
+                  <stop offset="30%" stop-color="#fb923c" />
+                  <stop offset="50%" stop-color="#fef08a" />
+                  <stop offset="70%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="rgba(52,211,153,0.1)" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="center-spark">✨</span>
+          </div>
+
+          <p class="opening-type-line">
+            <span id="intro-typed"></span><span id="intro-cursor" class="type-cursor" aria-hidden="true">|</span>
+          </p>
+        </div>
+      </div>
+
+      <button id="open-letter-btn" type="button" class="cta-pill open-pill">
+        <span aria-hidden="true">🎉</span>
+        <span>Buka Ucapan 2027</span>
+      </button>
+    </section>
+
+    <!-- ==================== SCENE 2: WARM FRIENDSHIP LETTER ==================== -->
+    <section id="scene-2" class="scene" aria-label="Pesan Hangat Tahun Baru 2027" aria-hidden="true">
+      <div class="greeting-card card-letter">
+        <span class="diamond-deco d-tl" aria-hidden="true">✦</span>
+        <span class="diamond-deco d-br" aria-hidden="true">✦</span>
+
+        <div class="top-badge emblem-badge" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#1c1936" />
+            <circle cx="50" cy="50" r="36" fill="url(#warmHalo)" />
+            <!-- Festive Burst Emblem -->
+            <path d="M50 18L55.5 39.5L77 45L55.5 50.5L50 72L44.5 50.5L23 45L44.5 39.5L50 18Z" fill="#fde047" />
+            <path d="M72 23L74.5 30L81.5 32.5L74.5 35L72 42L69.5 35L62.5 32.5L69.5 30L72 23Z" fill="#fb923c" />
+            <path d="M29 63L31 68.5L36.5 70.5L31 72.5L29 78L27 72.5L21.5 70.5L27 68.5L29 63Z" fill="#34d399" />
+            <circle cx="71" cy="68" r="3" fill="#ffffff" />
+            <circle cx="27" cy="29" r="2.6" fill="#fef08a" />
+            <defs>
+              <radialGradient id="warmHalo" cx="50" cy="50" r="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#1c1936" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div id="letter-scroll" class="letter-scroll">
+          <div id="letter-content" class="letter-content"></div>
+          <span id="letter-cursor" class="type-cursor" aria-hidden="true">|</span>
+        </div>
+
+        <div class="letter-footer">
+          <button id="to-finale-btn" type="button" class="mini-pill hidden">Lanjut ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: FESTIVE WARM FINALE ==================== -->
+    <section id="scene-3" class="scene" aria-label="Penutup Tahun Baru 2027" aria-hidden="true">
+      <div class="greeting-card card-finale">
+        <span class="corner-deco deco-tl" aria-hidden="true">✦</span>
+        <span class="corner-deco deco-tr" aria-hidden="true">✨</span>
+        <span class="corner-deco deco-bl" aria-hidden="true">✨</span>
+        <span class="corner-deco deco-br" aria-hidden="true">✦</span>
+
+        <div class="top-badge emblem-badge" aria-hidden="true">
+          <svg class="emblem-svg" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" fill="#1d1a38" />
+            <!-- Warm Rising Sun + Fireworks Crown -->
+            <circle cx="50" cy="56" r="20" fill="url(#sunGrad)" />
+            <path d="M50 22V30M26 32L32 38M74 32L68 38M18 56H26M74 56H82" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 72H78" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+            <defs>
+              <linearGradient id="sunGrad" x1="50" y1="36" x2="50" y2="76" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="60%" stop-color="#fb923c" />
+                <stop offset="100%" stop-color="#f43f5e" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="finale-inner">
+          <p class="finale-eyebrow">cheers to new beginnings &amp; brighter days ✨🥂</p>
+
+          <!-- Animated Golden Starburst Graphic -->
+          <div class="burst-art" aria-hidden="true">
+            <svg class="burst-svg" viewBox="0 0 220 116" fill="none">
+              <circle class="draw-ring" cx="110" cy="58" r="42" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" />
+              <path class="draw-star-main" d="M110 14L118 46L150 58L118 70L110 102L102 70L70 58L102 46L110 14Z" stroke="#fef08a" stroke-width="2.8" stroke-linejoin="round" />
+              <path class="draw-star-sub" d="M56 26L59 34L67 37L59 40L56 48L53 40L45 37L53 34L56 26Z" stroke="#fb923c" stroke-width="2" stroke-linejoin="round" />
+              <path class="draw-star-sub" d="M164 68L167 76L175 79L167 82L164 90L161 82L153 79L161 76L164 68Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h2 class="finale-title">
+            <span class="f-white">Happy New</span>
+            <span class="f-peach">Year</span>
+            <span class="f-gold">2027!</span>
+          </h2>
+
+          <p class="finale-closing-line">
+            <span class="star-accent">✦</span>
+            <span>WISHING YOU JOY, PEACE &amp; SUCCESS</span>
+            <span class="star-accent">✦</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="finale-actions">
+        <button id="open-card-btn" type="button" class="cta-pill gift-pill">
+          <span aria-hidden="true">🎁</span>
+          <span>Kartu Harapan 2027</span>
+        </button>
+        <button id="burst-fw-btn" type="button" class="cta-pill fw-pill">
+          <span aria-hidden="true">🎆</span>
+          <span>Kembang Api!</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RANDOM WARM BLESSING CARD MODAL ==================== -->
+  <div id="gift-modal" class="gift-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+    <div id="gift-backdrop" class="modal-backdrop"></div>
+    <div class="gift-sheet">
+      <div class="gift-header">
+        <div>
+          <p class="gift-sub">2027 LUCKY WISH CARD</p>
+          <h2 id="gift-title" class="gift-title">Kartu Harapan Buat Kamu 🎁</h2>
+        </div>
+        <button id="gift-close-btn" type="button" class="close-circle" aria-label="Tutup">×</button>
+      </div>
+
+      <div class="blessing-box">
+        <span id="blessing-emoji" class="blessing-emoji" aria-hidden="true">🌟</span>
+        <p id="blessing-text" class="blessing-text"></p>
+      </div>
+
+      <div class="gift-footer">
+        <button id="another-wish-btn" type="button" class="cta-pill open-pill small-btn">Ambil Kartu Lain ✨</button>
+        <button id="gift-done-btn" type="button" class="mini-pill">Tutup 🤍</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
